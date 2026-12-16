@@ -1,202 +1,762 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lern Academy — Stunden melden</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0F2E47" />
+  <title>Lern Academy · Lektionen erfassen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" />
   <style>
     :root {
-      --accent: #0e7c7b; --accent-strong: #0a5f5e; --ink: #0e1726; --muted: #5b6b7a;
-      --line: #e3e8ee; --bg: #f5f7f9; --card: #ffffff; --good: #0f7b43; --danger: #c0362c;
+      --navy: #0F2E47; --red: #C53A32; --ink: #1A1A1A; --muted: #6B6B6B; --warm: #FFF4D6;
+      --bg: #F7F6F3; --card: #FFFFFF; --line: #E6E4DF; --soft: #FAF9F6; --tint: #EEF3F7;
+      --ok: #2E6B47; --ok-soft: #E6F2EA; --wait: #8A5A00; --wait-soft: #FFF1CC;
+      --err: #A8322B; --err-soft: #FBEAE8; --field: #FFFFFF; --navy-ink: #0F2E47; --on-navy: #FFFFFF;
+      --sans: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink);
-      line-height: 1.5; padding: 16px; max-width: 640px; margin: 0 auto; }
-    header { display: flex; align-items: center; gap: 12px; padding: 8px 0 20px; }
-    .logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
-      background: var(--accent); color: #fff; font-weight: 700; }
-    h1 { font-size: 18px; } .sub { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    .greet { font-size: 15px; } .greet b { color: var(--accent-strong); }
-    .section-title { font-size: 13px; font-weight: 700; color: var(--accent-strong); text-transform: uppercase;
-      letter-spacing: .06em; margin-bottom: 6px; }
-    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: var(--muted); }
-    select, input, textarea { width: 100%; font-size: 16px; padding: 11px 12px; border: 1px solid var(--line);
-      border-radius: 10px; background: #fff; color: var(--ink); font-family: inherit; }
-    textarea { min-height: 84px; resize: vertical; line-height: 1.4; }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,123,.15); }
-    .row { display: grid; grid-template-columns: 1fr 130px; gap: 10px; }
-    .remain { margin-top: 6px; font-size: 13px; color: var(--muted); }
-    .remain b { color: var(--ink); }
-    button { font-size: 16px; font-weight: 700; border: none; border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: .15s; }
-    .btn-send { width: 100%; background: var(--accent); color: #fff; margin-top: 16px; }
-    .btn-send:disabled { opacity: .5; cursor: default; }
-    .btn-send.ok { background: var(--good); }
-    .note-i { font-style: italic; font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .msg { text-align: center; color: var(--good); font-size: 13px; font-weight: 600; height: 18px; margin-top: 8px; opacity: 0; transition: opacity .2s; }
-    .msg.show { opacity: 1; }
-    .log { list-style: none; }
-    .log li { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #f5f8f8; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 14px; }
-    .log li .what { font-weight: 600; }
-    .log li .tick { color: var(--good); font-weight: 700; }
-    .log li:first-child { animation: pop .18s ease, flash 1.3s ease; }
-    @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes flash { from { background: #d7efe1; border-color: var(--good); } to { background: #f5f8f8; } }
-    .empty { color: var(--muted); font-size: 13px; padding: 8px 2px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .banner { padding: 12px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 14px; }
-    .banner.good { background: #e7f6ee; color: var(--good); }
-    .banner.err { background: #fbeae9; color: var(--danger); }
-    .center { text-align: center; padding: 40px 16px; color: var(--muted); }
-    .foot { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 0; }
-    @media (prefers-reduced-motion: reduce) { .log li:first-child { animation: none; } }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #ECEAE6; --muted: #A3A09A; --bg: #10161C; --card: #18212A; --line: #2A3540; --soft: #1C2630;
+        --tint: #1D2C3A; --warm: #2E2714; --ok: #7CC79A; --ok-soft: #173225; --wait: #E9BE62; --wait-soft: #3A2E12;
+        --err: #F0948C; --err-soft: #3A1D1B; --field: #111A22; --navy-ink: #A9C6E0; --red: #E2685F;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 14px 14px calc(96px + env(safe-area-inset-bottom)); }
+    a { color: var(--navy-ink); text-underline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--navy-ink); outline-offset: 2px; border-radius: 4px; }
+    h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.01em; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* top */
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 2px 14px; }
+    .logo { height: 30px; width: auto; display: block; }
+    @media (prefers-color-scheme: dark) { .logo-plate { background: #fff; border-radius: 8px; padding: 4px 8px; } }
+    .top .tag { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; text-align: right; }
+
+    .hello { padding: 4px 2px 14px; }
+    .hello h1 { font-size: 26px; font-weight: 700; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; border-radius: 999px;
+      padding: 4px 11px; background: var(--tint); color: var(--navy-ink); }
+    .badge .lv { background: var(--navy); color: var(--on-navy); border-radius: 999px; padding: 1px 8px; margin-left: -6px; }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+      margin: 22px 2px 8px; }
+
+    /* earnings */
+    .earn { background: var(--warm); border-color: transparent; }
+    .earn .lbl { font-size: 14px; font-weight: 600; }
+    .earn .big { font-size: 32px; font-weight: 700; letter-spacing: -.02em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+    .earn .sub { font-size: 14px; }
+    .earn ul { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(127,110,60,.25); }
+    .earn li { display: flex; gap: 8px; font-size: 14px; padding: 3px 0; }
+    .earn li .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--ok); }
+    .earn li .dot.open { background: var(--navy-ink); }
+    .earn li .dot.held { background: var(--red); }
+    .earn .fine { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+    /* pensum cards */
+    .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .p-name { font-size: 19px; font-weight: 700; }
+    .p-subj { font-size: 14px; color: var(--muted); }
+    .chip { flex: none; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+    .chip.ok { background: var(--ok-soft); color: var(--ok); }
+    .chip.wait { background: var(--wait-soft); color: var(--wait); }
+    .chip.info { background: var(--tint); color: var(--navy-ink); }
+    .chip.err { background: var(--err-soft); color: var(--err); }
+    .meter { height: 6px; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); margin: 12px 0 6px; overflow: hidden; }
+    .meter > i { display: block; height: 100%; background: var(--navy); border-radius: 99px; }
+    @media (prefers-color-scheme: dark) { .meter > i { background: var(--navy-ink); } }
+    .left { font-size: 14px; }
+    .left b { font-variant-numeric: tabular-nums; }
+    .hint { margin-top: 10px; font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
+    .hint.wait { background: var(--wait-soft); border-color: transparent; color: var(--ink); }
+    .hint.err { background: var(--err-soft); border-color: transparent; }
+    .last { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .last li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+    .last li:last-child { border-bottom: 0; }
+    .last .d { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .last .n { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+    /* form */
+    .form { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .row2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    label, legend { display: block; font-size: 13px; font-weight: 600; margin: 0 0 5px; color: var(--ink); padding: 0; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    input, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--field);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+    @media (prefers-color-scheme: dark) { input[type=date] { color-scheme: dark; } }
+    textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
+    input:focus, textarea:focus { outline: none; border-color: var(--navy-ink); box-shadow: 0 0 0 3px rgba(15,46,71,.18); }
+    input[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--err); }
+    .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg label { margin: 0; font-weight: 500; }
+    .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+    .seg span { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; min-height: 40px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--field); cursor: pointer; font-size: 15px; }
+    .seg input:checked + span { background: var(--navy); color: var(--on-navy); border-color: var(--navy); font-weight: 600; }
+    .seg input:focus-visible + span { outline: 2px solid var(--navy-ink); outline-offset: 2px; }
+    .custom { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .custom input { width: 110px; }
+    .field { margin-top: 12px; }
+    .err-txt { color: var(--err); font-size: 13px; margin-top: 5px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button { font: inherit; font-weight: 600; font-size: 15px; border-radius: 10px; padding: 11px 16px; min-height: 44px; cursor: pointer;
+      border: 1px solid transparent; }
+    button:disabled { opacity: .55; cursor: default; }
+    .btn-main { background: var(--red); color: #fff; flex: 1 1 180px; }
+    .btn-main:hover:not(:disabled) { filter: brightness(.95); }
+    .btn-sec { background: transparent; color: var(--navy-ink); border-color: var(--line); flex: 1 1 140px; }
+    .btn-link { background: none; border: 0; color: var(--navy-ink); text-decoration: underline; padding: 6px 0; min-height: 0; font-weight: 500; }
+    .btn-open { width: 100%; margin-top: 12px; background: var(--navy); color: var(--on-navy); }
+    .warn { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--wait-soft); font-size: 14px; }
+    .warn .btns { margin-top: 8px; }
+    .done.info { background: var(--tint); color: var(--navy-ink); }
+    .done { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); color: var(--ok); font-size: 14px; font-weight: 600; }
+
+    /* batch */
+    .batch { border: 2px solid var(--navy); }
+    @media (prefers-color-scheme: dark) { .batch { border-color: var(--navy-ink); } }
+    .batch ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    .batch li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .batch li .t { flex: 1; min-width: 0; }
+    .batch li .t small { display: block; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .x { background: none; border: 1px solid var(--line); color: var(--muted); min-height: 36px; padding: 4px 10px; font-weight: 500; font-size: 13px; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+    .bar .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+    .bar .in span { flex: 1; font-size: 14px; font-weight: 600; }
+    .bar button { flex: none; }
+
+    /* lessons list */
+    .month { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 700; font-size: 15px; margin: 4px 0 6px; }
+    .month + .lessons { margin-bottom: 14px; }
+    .lessons { list-style: none; margin: 0; padding: 0; }
+    .lessons li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+    .lessons .who { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lessons .amt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .lessons .meta { color: var(--muted); font-size: 13px; }
+    .lessons .st { justify-self: end; }
+    .lessons .note { grid-column: 1 / -1; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* info sections */
+    ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    ol.steps li { counter-increment: s; position: relative; padding: 0 0 12px 38px; font-size: 14.5px; }
+    ol.steps li:last-child { padding-bottom: 0; }
+    ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--navy); color: var(--on-navy); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+    ol.steps b { display: block; }
+    details.card { padding: 0; }
+    details > summary { list-style: none; cursor: pointer; padding: 15px 16px; font-weight: 700; font-size: 16px; display: flex;
+      justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--muted); line-height: 1; }
+    details[open] > summary::after { content: "–"; }
+    details .body { padding: 0 16px 16px; font-size: 14.5px; }
+    details h3 { font-size: 14px; margin: 14px 0 4px; color: var(--navy-ink); }
+    details h3:first-child { margin-top: 0; }
+    details ul { margin: 0; padding-left: 18px; }
+    details li { margin: 3px 0; }
+    .src { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    .banner { padding: 12px 14px; border-radius: 12px; font-size: 14.5px; margin-bottom: 12px; }
+    .banner.err { background: var(--err-soft); color: var(--err); }
+    .banner.ok { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+    .center { text-align: center; padding: 48px 16px; color: var(--muted); }
+    .empty { color: var(--muted); font-size: 14px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 26px 8px 8px; line-height: 1.7; }
+    footer b { color: var(--ink); font-weight: 600; }
+    .wa { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    @media (min-width: 480px) { .row2 { grid-template-columns: 1fr 1fr; } }
+    @media (prefers-reduced-motion: no-preference) { .done, .banner.ok { animation: pop .2s ease; } }
+    @keyframes pop { from { transform: translateY(4px); opacity: 0; } to { transform: none; opacity: 1; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">LA</div>
-    <div><h1>Stunden melden</h1><div class="sub">Lern Academy · Zürich</div></div>
-  </header>
-
-  <div id="app"><div class="center">Lädt …</div></div>
-  <div class="foot">Bei Fragen wende dich an die Lern Academy.</div>
+  <div class="wrap">
+    <div class="top">
+      <span class="logo-plate"><img class="logo" src="assets/logo.png" alt="Lern Academy" width="101" height="30" /></span>
+      <span class="tag">Lektionen<br />erfassen</span>
+    </div>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <main id="app"><div class="center">Lädt …</div></main>
+    <footer>
+      <div>Fragen? Schreib <b>uns</b></div>
+      <div><a class="wa" href="https://wa.me/41784468344">WhatsApp +41 78 446 83 44</a> · <a href="mailto:info@lern-academy.ch">info@lern-academy.ch</a></div>
+      <div>Lern Academy KLG · Brandisstrasse 36 · 8702 Zollikon</div>
+    </footer>
+  </div>
+  <div id="bar"></div>
 
   <script>
-    // Public config (safe to expose): the publishable key + project URL.
-    const SUPABASE_URL = 'https://bkyvxrakjmhcwwwgzwsq.supabase.co';
-    const ANON_KEY = 'sb_publishable_VcpvUci4ThIkcGoexJtocQ_646RW64T';
+  'use strict';
+  // ---------------------------------------------------------------- config
+  // Public config (safe to expose): the publishable key + project URL.
+  const PROD_URL = 'https://bkyvxrakjmhcwwwgzwsq.supabase.co';
+  const ANON_KEY = 'sb_publishable_VcpvUci4ThIkcGoexJtocQ_646RW64T';
+  const params = new URLSearchParams(location.search);
+  const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  // Local preview (portal/preview/serve.py): same origin, or ?api=<url> — honoured on localhost only.
+  const API = IS_LOCAL ? (params.get('api') || location.origin).replace(/\/$/, '') : PROD_URL;
+  const token = params.get('t') || '';
 
-    const app = document.getElementById('app');
-    const token = new URLSearchParams(location.search).get('t') || '';
-    let pensa = [];
-    const logged = []; // lessons reported this session (for reassurance)
+  const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const DUR = [45, 60, 90];
+  const HELD = {
+    trial: { short: 'Probelektion · unbezahlt', long: 'Probelektion: laut Arbeitsvertrag unbezahlt' },
+    before_confirmation: { short: 'vor der Bestätigung', long: 'vor der Bestätigung der Familie: der Lohn beginnt erst mit der Bestätigung, wir prüfen das' },
+    before_contracts: { short: 'vor den Verträgen', long: 'vor der Vertragsunterschrift: wir prüfen das' },
+  };
 
-    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const deDate = (iso) => iso.split('-').reverse().join('.');
-    const hrs = (m) => (m / 60).toLocaleString('de-CH', { maximumFractionDigits: 1 });
+  // ---------------------------------------------------------------- state
+  const S = { mode: null, tutor: null, pensa: [], lessons: [], earnings: [], today: null };
+  const ui = {
+    open: {},        // pensum_id -> form open
+    force: {},       // pensum_id -> "trotzdem erfassen" chosen
+    drafts: {},      // pensum_id -> { date, dur, custom, notes }
+    errors: {},      // pensum_id -> { field: msg }
+    warn: {},        // pensum_id -> duplicate warning { action }
+    done: {},        // pensum_id -> success text
+    busy: false,
+    banner: null,    // { kind, text }
+    sent: [],        // this session (pensum_id, date, minutes) — used in v1 mode
+    batch: loadBatch(),
+  };
 
-    function minuteOptions(selected) {
-      let out = '';
-      for (let m = 15; m <= 240; m += 5) out += `<option value="${m}"${m === selected ? ' selected' : ''}>${m} Min</option>`;
-      return out;
+  // ---------------------------------------------------------------- helpers
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const chf = (n) => 'CHF ' + (Math.round((Number(n) || 0) * 20) / 20).toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const chfShort = (n) => { const v = Math.round((Number(n) || 0) * 20) / 20; return 'CHF ' + (Number.isInteger(v) ? String(v) : v.toFixed(2)); };
+  const dShort = (iso) => { const [y, m, d] = String(iso).slice(0, 10).split('-'); return `${d}.${m}.`; };
+  const dLong = (iso) => { const [y, m, d] = String(iso).slice(0, 10).split('-'); return `${d}.${m}.${y}`; };
+  const monthName = (ym) => MONTHS[parseInt(ym.slice(5, 7), 10) - 1];
+  const zurichToday = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(new Date());
+  const ymOf = (iso) => iso.slice(0, 7);
+  const addMonths = (ym, n) => { let y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return `${y}-${String(m + 1).padStart(2, '0')}`; };
+  const lessonsWord = (n) => (n === 1 ? '1 Lektion' : `${n} Lektionen`);
+  const lessonsFromMin = (m) => { const l = m / 60; return Number.isInteger(l) ? String(l) : l.toLocaleString('de-CH', { maximumFractionDigits: 1 }); };
+  const say = (t) => { const l = $('live'); l.textContent = ''; setTimeout(() => { l.textContent = t; }, 30); };
+  const firstWord = (s) => String(s || '').trim().split(/\s+/)[0] || '';
+  const pensumById = (id) => S.pensa.find((p) => p.pensum_id === id);
+  const pLabel = (p) => p ? `${p.child_first_name || 'Pensum'} · ${p.subject}` : 'Pensum';
+  function subjects(p) {
+    let extra = p.additional_subjects;
+    if (typeof extra === 'string') { try { extra = JSON.parse(extra); } catch { extra = []; } }
+    return [p.subject, ...(Array.isArray(extra) ? extra : [])].filter((s, i, a) => s && a.indexOf(s) === i).join(' + ');
+  }
+
+  function batchKey() { return 'la-portal-batch-' + token.slice(-10); }
+  function loadBatch() { try { const b = JSON.parse(localStorage.getItem(batchKey()) || '[]'); return Array.isArray(b) ? b : []; } catch { return []; } }
+  function saveBatch() { try { localStorage.setItem(batchKey(), JSON.stringify(ui.batch)); } catch { /* private mode */ } }
+
+  async function rpc(fn, body) {
+    let res;
+    try {
+      res = await fetch(`${API}/rest/v1/rpc/${fn}`, {
+        method: 'POST',
+        headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify(body), cache: 'no-store',
+      });
+    } catch (e) {
+      const err = new Error('Keine Verbindung zum Server. Bist du online?'); err.network = true; throw err;
     }
+    if (!res.ok) { const err = new Error(`Serverfehler (Code ${res.status}). Bitte später nochmals versuchen.`); err.status = res.status; throw err; }
+    return res.json();
+  }
 
-    async function rpc(fn, body) {
-      let res;
-      try {
-        res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
-          method: 'POST',
-          headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}`, 'content-type': 'application/json' },
-          body: JSON.stringify(body), cache: 'no-store',
-        });
-      } catch (e) { throw new Error('Keine Verbindung zum Server. Bist du online?'); }
-      if (!res.ok) throw new Error(`Serverfehler bei „${fn}" (Code ${res.status}).`);
-      return res.json();
+  // ---------------------------------------------------------------- load (v2, fallback v1)
+  async function fetchData() {
+    try {
+      const d = await rpc('portal_get_v2', { p_token: token });
+      if (!d || d.ok !== true) return { invalid: true };
+      return { mode: 'v2', d };
+    } catch (e) {
+      if (e.status !== 404 && e.status !== 400) throw e; // v2 not deployed yet -> v1
     }
+    const d = await rpc('portal_get', { p_token: token });
+    if (!d || d.ok !== true) return { invalid: true };
+    return { mode: 'v1', d };
+  }
 
-    function showError(msg) { app.innerHTML = `<div class="banner err">${esc(msg)}</div>`; }
-
-    function render(tutorName, banner) {
-      const opts = pensa.map((p) => `<option value="${esc(p.pensum_id)}">${esc(p.child_name || p.pensum_id)} · ${esc(p.subject)}</option>`).join('');
-      app.innerHTML = `
-        ${banner ? `<div class="banner good">${esc(banner)}</div>` : ''}
-        <div class="card"><div class="greet">Hallo <b>${esc(tutorName)}</b> 👋
-          <div class="muted" style="margin-top:4px">Melde jede gehaltene Lektion einzeln mit „Lektion melden".</div></div></div>
-        ${pensa.length === 0
-          ? `<div class="card muted">Aktuell sind dir keine aktiven Pensa zugewiesen.</div>`
-          : `<div class="card">
-              <div class="section-title">Lektion melden</div>
-              <label>Pensum</label>
-              <select id="pensum">${opts}</select>
-              <div class="remain" id="remain"></div>
-              <div class="row">
-                <div><label>Datum</label><input type="date" id="date" /></div>
-                <div><label>Dauer</label><select id="minutes">${minuteOptions(60)}</select></div>
-              </div>
-              <label>Was habt ihr gemacht? Allfällige Mitteilungen?</label>
-              <textarea id="notes" placeholder="Kurz in Stichworten – z. B.:&#10;• Thema / Kapitel, Fortschritt, Hausaufgaben&#10;• Allfällige Mitteilung, z. B. „Schüler wird 2 Wochen Ferien machen“"></textarea>
-              <div class="note-i">Dringende Mitteilungen bitte über WhatsApp (z. B. ab 3 Wochen Unterbruch).</div>
-              <button class="btn-send" id="submit">Lektion melden</button>
-              <div class="msg" id="msg"></div>
-            </div>
-            <div class="card">
-              <div class="section-title">In dieser Sitzung gemeldet</div>
-              <ul class="log" id="log"></ul>
-              <div class="empty" id="empty">Noch nichts gemeldet.</div>
-            </div>`}
-      `;
-      if (pensa.length > 0) wire();
+  function apply(r) {
+    S.mode = r.mode;
+    if (r.mode === 'v2') {
+      const d = r.d;
+      S.today = d.today || zurichToday();
+      S.tutor = d.tutor || {};
+      S.pensa = (d.pensa || []).filter((p) => !['trial_planned', 'awaiting_confirmation'].includes(p.phase)); // only running pensa (Max: no trial logging)
+      S.lessons = d.lessons || [];
+      S.earnings = d.earnings || [];
+    } else {
+      const d = r.d;
+      S.today = zurichToday();
+      S.tutor = { first_name: firstWord(d.tutor && d.tutor.name) };
+      S.pensa = (d.pensa || []).map((p) => ({
+        pensum_id: p.pensum_id, subject: p.subject, child_first_name: firstWord(p.child_name),
+        phase: 'v1', remaining_minutes: p.remaining_minutes, package_total_minutes: null, last_lessons: [],
+      }));
+      S.lessons = []; S.earnings = [];
     }
+    // drop collected entries whose pensum is no longer visible
+    ui.batch = ui.batch.filter((b) => pensumById(b.pensum_id)); saveBatch();
+    if (S.pensa.length === 1) ui.open[S.pensa[0].pensum_id] = true;
+  }
 
-    function updateRemain() {
-      const p = pensa.find((x) => x.pensum_id === document.getElementById('pensum').value);
-      document.getElementById('remain').innerHTML = p ? `Verbleibendes Guthaben: <b>${hrs(p.remaining_minutes)} Std.</b>` : '';
+  async function load() {
+    if (!token) return fatal('Dieser Link ist unvollständig: der persönliche Zugangscode fehlt. Bitte öffne den Link aus deiner WhatsApp-Nachricht nochmals.');
+    try {
+      const r = await fetchData();
+      if (r.invalid) return fatal('Dieser Link ist ungültig oder nicht mehr aktiv. Bitte melde dich bei uns, dann bekommst du einen neuen Link.');
+      apply(r); render();
+    } catch (e) {
+      fatal(e.message || 'Verbindungsfehler. Bitte später nochmals versuchen.');
     }
+  }
 
-    function renderLog() {
-      const ul = document.getElementById('log');
-      ul.innerHTML = logged.map((e) => {
-        const p = pensa.find((x) => x.pensum_id === e.pensum_id);
-        return `<li><span class="what">${esc(p ? (p.child_name || p.pensum_id) : e.pensum_id)}</span>
-          <span class="muted">${esc(deDate(e.date))} · ${e.minutes} Min</span><span class="tick">✓</span></li>`;
-      }).join('');
-      document.getElementById('empty').style.display = logged.length ? 'none' : 'block';
+  function fatal(msg) {
+    $('app').innerHTML = `<div class="banner err" role="alert">${esc(msg)}</div>${infoSections()}`;
+    $('bar').innerHTML = '';
+  }
+
+  // ---------------------------------------------------------------- render
+  function render() {
+    const t = S.tutor || {};
+    const rate = Number(t.hourly_rate) || 0;
+    const levelBadge = t.level
+      ? `<span class="badge"><span class="lv">Level ${esc(t.level)}</span>${rate ? `${esc(chfShort(rate))} pro Lektion (60 Min.)` : ''}</span>`
+      : (rate ? `<span class="badge">${esc(chfShort(rate))} pro Lektion (60 Min.)</span>` : '');
+    $('app').innerHTML = `
+      ${ui.banner ? `<div class="banner ${ui.banner.kind}" role="${ui.banner.kind === 'err' ? 'alert' : 'status'}">${esc(ui.banner.text)}</div>` : ''}
+      <section class="hello">
+        <h1>Hallo ${esc(t.first_name || '')}</h1>
+        ${levelBadge ? `<div class="badges">${levelBadge}</div>` : ''}
+      </section>
+      ${S.mode === 'v2' && (S.pensa.length || S.lessons.length) ? earningsCard() : ''}
+      ${batchCard()}
+      <h2 class="h2">${S.pensa.length === 1 ? 'Dein Pensum' : 'Deine Pensen'}</h2>
+      ${S.pensa.length ? S.pensa.map(pensumCard).join('') : `<div class="card empty">Im Moment ist dir kein Pensum zugeteilt. Sobald es ein passendes gibt, melden wir uns per WhatsApp bei dir.</div>`}
+      ${S.mode === 'v2' ? lessonsCard() : ''}
+      ${infoSections()}
+    `;
+    renderBar();
+    wire();
+  }
+
+  function earningsCard() {
+    const cur = ymOf(S.today), prev = addMonths(cur, -1), next = addMonths(cur, 1);
+    const e = (ym) => S.earnings.find((x) => x.month === ym) || { lessons: 0, amount: 0, open_lessons: 0, open_amount: 0, paid_lessons: 0, paid_amount: 0, held_lessons: 0, held_reasons: [] };
+    const c = e(cur), p = e(prev);
+    const day = parseInt(S.today.slice(8, 10), 10);
+    const lines = [];
+    if (p.open_lessons > 0) {
+      lines.push(`<li><span class="dot open"></span><span><b>${monthName(prev)}: ${esc(chf(p.open_amount))}</b> (${lessonsWord(p.open_lessons)}) · ${day <= 15 ? `Auszahlung bis ca. 15. ${monthName(cur)}` : 'noch nicht ausbezahlt, bei Fragen melde dich bei uns'}</span></li>`);
     }
-
-    function wire() {
-      const dateEl = document.getElementById('date');
-      dateEl.value = new Date().toISOString().slice(0, 10);
-      document.getElementById('pensum').onchange = updateRemain;
-      document.getElementById('submit').onclick = submitOne;
-      updateRemain();
-      renderLog();
+    if (p.paid_lessons > 0) {
+      lines.push(`<li><span class="dot"></span><span>${monthName(prev)}: ${esc(chf(p.paid_amount))} ausbezahlt${p.last_paid_date ? ` am ${esc(dShort(p.last_paid_date))}` : ''}</span></li>`);
     }
-
-    async function submitOne() {
-      const btn = document.getElementById('submit');
-      const pensum_id = document.getElementById('pensum').value;
-      const date = document.getElementById('date').value;
-      const minutes = parseInt(document.getElementById('minutes').value, 10);
-      const notes = document.getElementById('notes').value.trim();
-      if (!pensum_id || !date || !(minutes > 0)) return;
-
-      btn.disabled = true; btn.textContent = 'Meldet …';
-      try {
-        const r = await rpc('portal_submit', { p_token: token, p_entries: [{ pensum_id, date, minutes, notes }] });
-        if (!r || r.ok !== true || r.created !== 1) throw new Error('Melden fehlgeschlagen. Bitte erneut versuchen.');
-        const p = pensa.find((x) => x.pensum_id === pensum_id);
-        if (p) p.remaining_minutes = Math.max(0, p.remaining_minutes - minutes);
-        logged.unshift({ pensum_id, date, minutes });
-        renderLog(); updateRemain();
-        btn.classList.add('ok'); btn.textContent = '✓ Gemeldet';
-        const msg = document.getElementById('msg');
-        msg.textContent = 'Lektion gemeldet. Du kannst gleich die nächste erfassen.'; msg.classList.add('show');
-        setTimeout(() => { btn.classList.remove('ok'); btn.textContent = 'Lektion melden'; btn.disabled = false; }, 900);
-        setTimeout(() => msg.classList.remove('show'), 2400);
-        document.getElementById('minutes').value = '60';
-        document.getElementById('notes').value = '';
-      } catch (e) {
-        btn.disabled = false; btn.textContent = 'Lektion melden';
-        const b = document.createElement('div');
-        b.className = 'banner err'; b.textContent = e.message || 'Fehler beim Melden.';
-        app.prepend(b);
-      }
+    const heldBy = {};
+    for (const l of S.lessons) if (l.held && !l.paid) (heldBy[l.held] = heldBy[l.held] || []).push(l);
+    for (const [k, ls] of Object.entries(heldBy)) {
+      const who = [...new Set(ls.map((l) => l.child_first_name).filter(Boolean))].join(', ');
+      lines.push(`<li><span class="dot held"></span><span>Nicht ausbezahlt: ${lessonsWord(ls.length)}${who ? ` (${esc(who)})` : ''}, ${esc((HELD[k] || { long: 'wird von uns geprüft' }).long)}.</span></li>`);
     }
+    if (day <= 5) lines.push(`<li><span class="dot open"></span><span>Lektionen vom ${monthName(prev)} bitte bis am 5. ${monthName(cur)} eintragen.</span></li>`);
+    return `
+      <section class="card earn" aria-labelledby="earn-h">
+        <p class="lbl" id="earn-h">${monthName(cur)} bisher</p>
+        <p class="big">${esc(chf(c.amount))}</p>
+        <p class="sub">${lessonsWord(c.lessons)} · Auszahlung bis ca. 15. ${monthName(next)}</p>
+      </section>`;
+  }
 
-    async function load(banner) {
-      if (!token) return showError('Ungültiger Link — kein Zugangscode gefunden.');
-      try {
-        const data = await rpc('portal_get', { p_token: token });
-        if (!data || data.ok !== true) return showError('Dieser Link ist ungültig oder wurde deaktiviert. Bitte wende dich an die Lern Academy.');
-        pensa = data.pensa || [];
-        render(data.tutor.name, banner);
-      } catch (e) {
-        showError(e.message || 'Verbindungsfehler. Bitte später erneut versuchen.');
-      }
+  function phaseInfo(p) {
+    const trial = p.trial_lesson_date ? dLong(p.trial_lesson_date) : null;
+    switch (p.phase) {
+      case 'trial_planned': return { chip: ['info', 'Probelektion'], hint: ['', `${trial && p.trial_lesson_date >= S.today ? `Probelektion am ${trial}. ` : ''}Die Probelektion musst du hier nicht erfassen. Danach entscheidet die Familie, ob sie weitermacht.`], form: false };
+      case 'awaiting_confirmation': return { chip: ['wait', 'Wartet auf Bestätigung'], hint: ['wait', `Die Probelektion${trial ? ` vom ${trial}` : ''} hat stattgefunden. Jetzt entscheidet die Familie, ob sie weitermacht. Sobald sie bestätigt, sagen wir dir sofort Bescheid: ab dann wird jede Lektion bezahlt.`], form: false };
+      case 'awaiting_contracts': return { chip: ['wait', 'Wartet auf Verträge'], hint: ['wait', 'Die regulären Lektionen starten, sobald beide Verträge unterschrieben sind. Wir melden uns bei dir.'], form: false };
+      case 'package_used': return { chip: ['err', 'Paket aufgebraucht'], hint: ['err', 'Das Paket ist aufgebraucht. Lektionen über das Paket hinaus werden erst nach Rücksprache ausbezahlt: bitte melde dich kurz bei uns, bevor du weitere Lektionen gibst.'], form: true };
+      case 'nearly_done': return { chip: ['ok', 'Läuft'], hint: ['', 'Das Paket neigt sich dem Ende zu. Wir behalten es im Blick, sag uns aber gerne kurz Bescheid.'], form: true };
+      case 'v1': return { chip: null, hint: null, form: true };
+      default: return { chip: ['ok', 'Läuft'], hint: null, form: true };
     }
+  }
 
-    load();
+  function pensumCard(p) {
+    const info = phaseInfo(p);
+    const pid = p.pensum_id;
+    const total = p.package_total_minutes, rem = p.remaining_minutes;
+    let pkg = '';
+    if (total > 0) {
+      const usedPct = Math.min(100, Math.max(0, ((total - rem) / total) * 100));
+      pkg = `<div class="meter" role="img" aria-label="${esc(lessonsFromMin(total - rem))} von ${esc(lessonsFromMin(total))} Lektionen gebraucht"><i style="width:${usedPct.toFixed(1)}%"></i></div>
+             <p class="left">${rem > 0 && rem < 60 ? `Noch <b>${rem} Min.</b> <span class="muted">von ${esc(lessonsFromMin(total))} Lektionen</span>` : `Noch <b>${esc(lessonsFromMin(rem))} von ${esc(lessonsFromMin(total))} Lektionen</b> <span class="muted">(${rem} Min.)</span>`}</p>`;
+    } else if (rem != null) {
+      pkg = `<p class="left" style="margin-top:10px">${rem > 0 && rem < 60 ? `Noch <b>${rem} Min.</b> im Paket` : `Noch <b>${esc(lessonsFromMin(rem))} Lektionen</b> <span class="muted">(${rem} Min.) im Paket</span>`}</p>`;
+    }
+    const last = (p.last_lessons || []).slice(0, 3);
+    const lastHtml = last.length ? `<ul class="last" aria-label="Letzte Einträge">${last.map((l) => `<li><span class="d">${esc(dShort(l.date))} · ${esc(l.minutes)}′</span><span class="n">${esc(l.notes || '–')}</span></li>`).join('')}</ul>` : '';
+    const canForm = info.form || ui.force[pid];
+    let formHtml = '';
+    if (canForm && ui.open[pid]) formHtml = lessonForm(p, info);
+    else if (canForm) formHtml = `<button type="button" class="btn-open" data-act="open" data-pid="${esc(pid)}">Lektion erfassen</button>`;
+    else if (!['trial_planned', 'awaiting_confirmation'].includes(p.phase)) formHtml = `<button type="button" class="btn-link" data-act="force" data-pid="${esc(pid)}">Trotzdem eine Lektion erfassen</button>`;
+    return `
+      <section class="card" id="p-${esc(pid)}" aria-labelledby="pn-${esc(pid)}">
+        <div class="p-head">
+          <div><h3 class="p-name" id="pn-${esc(pid)}">${esc(p.child_first_name || 'Pensum')}</h3><p class="p-subj">${esc(subjects(p))}</p></div>
+          ${info.chip ? `<span class="chip ${info.chip[0]}">${esc(info.chip[1])}</span>` : ''}
+        </div>
+        ${pkg}
+        ${info.hint ? `<p class="hint ${info.hint[0]}">${esc(info.hint[1])}</p>` : ''}
+        ${ui.done[pid] ? `<p class="done${ui.done[pid].startsWith('Zur Sammlung') ? ' info' : ''}" role="status">${ui.done[pid].startsWith('Zur Sammlung') ? '' : '✓ '}${esc(ui.done[pid])}</p>` : ''}
+        ${formHtml}
+        ${lastHtml}
+      </section>`;
+  }
+
+  function draftOf(pid) {
+    if (!ui.drafts[pid]) ui.drafts[pid] = { date: S.today, dur: '60', custom: '', notes: '' };
+    return ui.drafts[pid];
+  }
+
+  function lessonForm(p, info) {
+    const pid = p.pensum_id, d = draftOf(pid), er = ui.errors[pid] || {}, w = ui.warn[pid];
+    const idp = 'f-' + pid.replace(/[^A-Za-z0-9_-]/g, '');
+    const radios = [...DUR.map(String), 'x'].map((v) => `
+      <label><input type="radio" name="${idp}-dur" value="${v}" data-pid="${esc(pid)}" data-f="dur"${d.dur === v ? ' checked' : ''} /><span>${v === 'x' ? 'Andere' : v + ' Min.'}</span></label>`).join('');
+    const forced = !info.form ? `<p class="warn">Dieses Pensum ist noch nicht als laufend markiert. Erfasse nur reguläre Lektionen, die Probelektion nicht.</p>` : '';
+    return `
+      <form class="form" data-pid="${esc(pid)}" novalidate>
+        ${forced}
+        <div class="row2">
+          <div>
+            <label for="${idp}-date">Datum</label>
+            <input type="date" id="${idp}-date" data-pid="${esc(pid)}" data-f="date" value="${esc(d.date)}" max="${esc(S.today)}" required aria-invalid="${er.date ? 'true' : 'false'}" ${er.date ? `aria-describedby="${idp}-date-e"` : ''} />
+            ${er.date ? `<p class="err-txt" id="${idp}-date-e">${esc(er.date)}</p>` : ''}
+          </div>
+          <fieldset>
+            <legend>Dauer</legend>
+            <div class="seg">${radios}</div>
+            ${d.dur === 'x' ? `<div class="custom"><input type="number" inputmode="numeric" min="15" max="240" step="5" id="${idp}-min" data-pid="${esc(pid)}" data-f="custom" value="${esc(d.custom)}" aria-label="Dauer in Minuten" aria-invalid="${er.minutes ? 'true' : 'false'}" /><span class="muted">Minuten</span></div>` : ''}
+            ${er.minutes ? `<p class="err-txt">${esc(er.minutes)}</p>` : ''}
+          </fieldset>
+        </div>
+        <div class="field">
+          <label for="${idp}-notes">Woran habt ihr gearbeitet?</label>
+          <textarea id="${idp}-notes" data-pid="${esc(pid)}" data-f="notes" maxlength="1000" required placeholder="z. B. Brüche erweitern, Prüfungsvorbereitung, Hausaufgaben S. 34" aria-invalid="${er.notes ? 'true' : 'false'}" ${er.notes ? `aria-describedby="${idp}-notes-e"` : ''}>${esc(d.notes)}</textarea>
+          ${er.notes ? `<p class="err-txt" id="${idp}-notes-e">${esc(er.notes)}</p>` : ''}
+        </div>
+        ${w ? `<div class="warn" role="alert">Für ${esc(p.child_first_name || 'dieses Pensum')} ist am ${esc(dLong(d.date))} schon eine Lektion erfasst${w.where ? ` (${esc(w.where)})` : ''}. Wirklich eine zweite Lektion am gleichen Tag?
+            <div class="btns"><button type="button" class="btn-sec" data-act="dup-yes" data-pid="${esc(pid)}" data-then="${esc(w.action)}">Ja, zweite Lektion</button><button type="button" class="btn-sec" data-act="dup-no" data-pid="${esc(pid)}">Nein, abbrechen</button></div></div>` : ''}
+        <div class="btns">
+          <button type="submit" class="btn-main" data-act="send" data-pid="${esc(pid)}" ${ui.busy || w ? 'disabled' : ''}>${ui.busy === pid ? 'Wird gesendet …' : 'Lektion senden'}</button>
+        </div>
+      </form>`;
+  }
+
+  function batchCard() {
+    if (!ui.batch.length) return '';
+    const n = ui.batch.length;
+    return `
+      <section class="card batch" id="batch" aria-labelledby="batch-h">
+        <h2 style="font-size:16px" id="batch-h">Sammlung: ${lessonsWord(n)} bereit</h2>
+        <p class="small muted">Noch nicht gesendet. Prüfe die Liste und sende alles zusammen.</p>
+        <ul>${ui.batch.map((b) => {
+          const p = pensumById(b.pensum_id);
+          return `<li><span class="t"><b>${esc(dShort(b.date))}</b> · ${esc(pLabel(p))} · ${esc(b.minutes)} Min.<small>${esc(b.notes)}</small></span>
+            <button type="button" class="x" data-act="unbatch" data-id="${esc(b.id)}" aria-label="Entfernen: ${esc(dShort(b.date))} ${esc(p ? p.child_first_name : '')}">Entfernen</button></li>`;
+        }).join('')}</ul>
+        <div class="btns"><button type="button" class="btn-main" data-act="send-batch" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'batch' ? 'Wird gesendet …' : `Alle ${n} senden`}</button></div>
+      </section>`;
+  }
+
+  function renderBar() {
+    const n = ui.batch.length;
+    $('bar').innerHTML = n ? `<div class="bar"><div class="in"><span>${lessonsWord(n)} in der Sammlung</span>
+      <button type="button" class="btn-sec" data-act="goto-batch" style="flex:none">Ansehen</button>
+      <button type="button" class="btn-main" data-act="send-batch" style="flex:none" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'batch' ? 'Sendet …' : 'Alle senden'}</button></div></div>` : '';
+  }
+
+  function lessonsCard() {
+    const cur = ymOf(S.today), prev = addMonths(cur, -1);
+    const block = (ym) => {
+      const ls = S.lessons.filter((l) => ymOf(l.date) === ym);
+      const e = S.earnings.find((x) => x.month === ym);
+      if (!ls.length) return `<p class="month"><span>${monthName(ym)} ${ym.slice(0, 4)}</span></p><p class="empty" style="margin-bottom:14px">Noch keine Lektionen erfasst.</p>`;
+      return `<p class="month"><span>${monthName(ym)} ${ym.slice(0, 4)}</span><span class="small muted">${e ? `${lessonsWord(e.lessons)} · ${esc(chf(e.amount))}` : lessonsWord(ls.length)}</span></p>
+        <ul class="lessons">${ls.map((l) => {
+          let st;
+          if (l.paid) st = `<span class="chip ok">ausbezahlt${l.paid_date ? ' ' + esc(dShort(l.paid_date)) : ''}</span>`;
+          else if (l.held === 'trial') st = `<span class="chip info">Probelektion</span>`;
+          else if (l.held) st = `<span class="chip err">${esc((HELD[l.held] || { short: 'wird geprüft' }).short)}</span>`;
+          else st = `<span class="chip info">noch offen</span>`;
+          return `<li><span class="who">${esc(dShort(l.date))} · ${esc(l.child_first_name || '')} <span class="muted" style="font-weight:400">${esc(l.subject || '')}</span></span>
+            <span class="amt">${l.held === 'trial' ? '' : `${l.held ? '<s>' : ''}${esc(chf(l.amount))}${l.held ? '</s>' : ''}`}</span>
+            <span class="meta">${esc(l.minutes)} Min.</span><span class="st">${st}</span>
+            ${l.notes ? `<span class="note">${esc(l.notes)}</span>` : ''}</li>`;
+        }).join('')}</ul>`;
+    };
+    return `<h2 class="h2">Deine Lektionen</h2><section class="card">${block(cur)}${block(prev)}</section>`;
+  }
+
+  // Rules below come from: the Arbeitsvertrag (new 03a, 15.12.2026, and the earlier version), the Tutoren-AGB
+  // (Stand 15.11.2026), and Julien's tutor messages (T-M7, T-M12, T-M15). Keep in sync with them.
+  function infoSections() {
+    return `
+      <h2 class="h2">So funktioniert's</h2>
+      <section class="card">
+        <ol class="steps">
+          <li><b>Nach jeder Lektion erfassen</b>Datum, Dauer und ein kurzer Kommentar, woran ihr gearbeitet habt. Der Kommentar hilft uns, die Familie gut zu begleiten.</li>
+          <li><b>Spätestens am 5. des Folgemonats</b>Bis dann sollten alle Lektionen des Vormonats eingetragen sein, damit dein Lohn pünktlich kommt.</li>
+          <li><b>Lohn Mitte Monat</b>Ausbezahlt werden die gehaltenen Lektionen des Vormonats. Anreise, Vor- und Nachbereitung und der Ferienzuschlag sind im Lohn pro Lektion inbegriffen.</li>
+          <li><b>Etwas falsch erfasst oder unklar?</b>Schreib uns auf WhatsApp (<a href="https://wa.me/41784468344">+41 78 446 83 44</a>). Bitte nicht einfach nochmals erfassen, wir klären es mit dir.</li>
+        </ol>
+      </section>
+
+      <details class="card">
+        <summary>Unsere Erwartungen</summary>
+        <div class="body">
+          <h3>Gut vorbereitet in jede Lektion</h3>
+          <ul>
+            <li>Schau dir den aktuellen Stoff vorher an: welches Lehrmittel, welches Thema, wann die nächste Prüfung ist.</li>
+            <li>Bitte die Eltern, dir vorab ein Foto der aktuellen Seiten oder der letzten Prüfung zu schicken. Eigenes Material brauchst du grundsätzlich nicht.</li>
+            <li>Bring ein paar passende Übungsaufgaben auf dem Niveau des Kindes mit.</li>
+            <li>In der Probelektion zählt zuerst die Beziehung. Am Schluss zeigst du den Eltern kurz den Lernplan: 2–3 Stärken, 2–3 Lücken und den Fokus der nächsten vier Wochen.</li>
+            <li>Du vertrittst Lern Academy: bitte gepflegt und professionell.</li>
+          </ul>
+          <h3>Pünktlich und verlässlich</h3>
+          <ul>
+            <li>Sei pünktlich. Kommst du zu spät, holst du die verpasste Zeit vollständig nach. Das gilt auch, wenn eine Online-Lektion wegen eines technischen Problems auf deiner Seite ausfällt.</li>
+            <li>Online-Lektionen machst du mit deinem eigenen Video-Tool (z. B. Zoom, Teams, Google Meet) und schickst der Familie den Link.</li>
+            <li>Du unterrichtest deine Lektionen persönlich und gibst sie nicht an andere weiter.</li>
+          </ul>
+          <h3>Absagen</h3>
+          <ul>
+            <li>Musst du absagen, informiere die Familie mindestens 24 Stunden vorher schriftlich (z. B. WhatsApp). Die Lektion wird nachgeholt.</li>
+            <li>Bist du krank oder verunfallt, sag auch uns sofort Bescheid.</li>
+            <li>Sagt die Familie weniger als 24 Stunden vorher ab oder erscheint das Kind nicht innert 15 Minuten, darfst du die Lektion als ganze Lektion erfassen (schreib es in den Kommentar). Wird sie später kostenlos nachgeholt, zum Beispiel weil das Kind krank war, wird sie nur einmal bezahlt.</li>
+          </ul>
+          <h3>Kommunikation</h3>
+          <ul>
+            <li>Termine, Verschiebungen und Hausaufgaben sprichst du direkt mit den Eltern ab.</li>
+            <li>Bei Problemen, Konflikten oder grösseren Entscheidungen bitte immer zuerst uns kontaktieren.</li>
+            <li>Verlängerungen, Pakete und Preise besprechen wir mit der Familie. Sag uns gerne, wenn sich ein Paket dem Ende nähert.</li>
+            <li>Ändern sich deine Verfügbarkeit, Erreichbarkeit, Fächer oder Regionen, sag uns kurz Bescheid.</li>
+          </ul>
+          <h3>Vertrauen und Daten</h3>
+          <ul>
+            <li>Familien, die du über Lern Academy kennengelernt hast, unterrichtest du nicht privat gegen Bezahlung und vermittelst sie nicht weiter, auch nicht nach dem Pensum. Die Details stehen in deinem Arbeitsvertrag.</li>
+            <li>Kontaktdaten und Informationen der Familie brauchst du nur für dein Pensum und behandelst sie vertraulich.</li>
+            <li>Trag deine Lektionen wahrheitsgetreu und zeitnah hier im Portal ein.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Pausen und Aufhören</summary>
+        <div class="body">
+          <h3>Längere Abwesenheit</h3>
+          <ul>
+            <li>Kannst du länger als 3 Wochen nicht unterrichten (Prüfungen, Reisen, Krankheit), sag uns bitte so früh wie möglich Bescheid, idealerweise 4 Wochen vorher. So finden wir rechtzeitig eine gute Lösung für das Kind, zum Beispiel eine Pause oder eine Vertretung.</li>
+            <li>Laut Arbeitsvertrag meldest du eine Unterrichtspause von mehr als 20 Tagen vorher schriftlich (WhatsApp oder E-Mail) bei Lern Academy.</li>
+            <li>Kürzere Krankheit: Sag der Familie und uns Bescheid, die Lektionen werden nachgeholt.</li>
+          </ul>
+          <h3>Wenn du aufhören möchtest</h3>
+          <ul>
+            <li>Sprich zuerst mit uns, so früh wie möglich, idealerweise 4 Wochen vorher. Das ist unsere Bitte, damit das Kind gut weiterbegleitet wird.</li>
+            <li>Ein Pensum ist grundsätzlich für alle vereinbarten Lektionen gedacht. Was rechtlich gilt, steht in deinem Arbeitsvertrag: Mit einem klaren Grund kannst du ein Pensum mit einem Monat Frist auf Ende eines Monats beenden, mit kurzer Begründung per WhatsApp oder E-Mail. Bei Fragen zum Vertrag klären wir das gerne persönlich mit dir.</li>
+            <li>Vor deiner letzten Lektion: alle offenen Lektionen hier eintragen und uns einen kurzen Lern-Report für die Nachfolge schicken (Lernstand, behandelte Themen, Stärken und Schwierigkeiten, Empfehlungen).</li>
+            <li>Bezahlt werden die gehaltenen Lektionen, ausgefallene oder nicht mehr gehaltene Lektionen nicht.</li>
+          </ul>
+          <h3>Wenn die Familie nicht weitermacht</h3>
+          <ul>
+            <li>Entscheidet sich die Familie nach der Probelektion gegen eine Fortsetzung, endet dein Vertrag für dieses Pensum einfach, ohne dass du etwas falsch gemacht hast. Beendet eine Familie später ihren Vertrag, bekommst du den Lohn für alle bis dahin gehaltenen Lektionen.</li>
+          </ul>
+          <p class="src">Massgebend sind dein Arbeitsvertrag und die <a href="https://lern-academy.ch/de/tutoren-agb" target="_blank" rel="noopener">Tutoren-AGB</a>.</p>
+        </div>
+      </details>`;
+  }
+
+  // ---------------------------------------------------------------- interaction
+  function wire() {
+    const app = $('app');
+    app.oninput = onInput; app.onchange = onInput;
+    app.onclick = onClick; $('bar').onclick = onClick;
+    app.onsubmit = (ev) => { ev.preventDefault(); const pid = ev.target.dataset.pid; if (pid) act('send', pid); };
+  }
+
+  function onInput(ev) {
+    const el = ev.target, pid = el.dataset && el.dataset.pid, f = el.dataset && el.dataset.f;
+    if (!pid || !f) return;
+    const d = draftOf(pid);
+    d[f] = el.value;
+    const er = ui.errors[pid], ef = f === 'custom' || f === 'dur' ? 'minutes' : f;
+    if (er && er[ef] && ev.type === 'input') {
+      delete er[ef]; el.setAttribute('aria-invalid', 'false');
+      const box = el.closest('div, fieldset'); const msg = box && box.querySelector('.err-txt'); if (msg) msg.remove();
+    }
+    if (f === 'dur' || (f === 'date' && ev.type === 'change')) {
+      if (ui.warn[pid]) delete ui.warn[pid];
+      if (f === 'dur') { render(); if (el.value === 'x') { const c = document.querySelector(`[data-pid="${CSS.escape(pid)}"][data-f="custom"]`); if (c) c.focus(); } else focusSel(`input[data-pid="${CSS.escape(pid)}"][data-f="dur"][value="${el.value}"]`); }
+    }
+  }
+  function focusSel(sel) { const e = document.querySelector(sel); if (e) e.focus(); }
+
+  function onClick(ev) {
+    const b = ev.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    const a = b.dataset.act, pid = b.dataset.pid;
+    if (a === 'open') { ui.open[pid] = true; delete ui.done[pid]; render(); focusSel(`[data-pid="${CSS.escape(pid)}"][data-f="notes"]`); }
+    else if (a === 'force') { ui.force[pid] = true; ui.open[pid] = true; render(); focusSel(`[data-pid="${CSS.escape(pid)}"][data-f="date"]`); }
+    else if (a === 'send' || a === 'collect') { ev.preventDefault(); act(a, pid); }
+    else if (a === 'dup-yes') { const then = b.dataset.then; delete ui.warn[pid]; act(then, pid, true); }
+    else if (a === 'dup-no') { delete ui.warn[pid]; render(); }
+    else if (a === 'unbatch') { ui.batch = ui.batch.filter((x) => x.id !== b.dataset.id); saveBatch(); render(); say('Eintrag entfernt.'); }
+    else if (a === 'send-batch') sendBatch();
+    else if (a === 'goto-batch') { const el = $('batch'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  }
+
+  function readEntry(pid) {
+    const d = draftOf(pid), er = {};
+    const date = (d.date || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) er.date = 'Bitte ein Datum wählen.';
+    else if (date > S.today) er.date = 'Das Datum liegt in der Zukunft. Erfasse Lektionen erst, wenn sie stattgefunden haben.';
+    let minutes = d.dur === 'x' ? parseInt(d.custom, 10) : parseInt(d.dur, 10);
+    if (!(minutes >= 15 && minutes <= 240)) er.minutes = 'Bitte eine Dauer zwischen 15 und 240 Minuten angeben.';
+    const notes = (d.notes || '').trim();
+    if (notes.length < 3) er.notes = 'Bitte kurz notieren, woran ihr gearbeitet habt.';
+    return { er, entry: { pensum_id: pid, date, minutes, notes } };
+  }
+
+  // Already logged that day? (server data, this session, or the collection)
+  function duplicateWhere(e) {
+    const p = pensumById(e.pensum_id);
+    if (S.lessons.some((l) => l.pensum_id === e.pensum_id && l.date === e.date)) return 'bereits gesendet';
+    if (p && (p.last_lessons || []).some((l) => l.date === e.date)) return 'bereits gesendet';
+    if (ui.sent.some((l) => l.pensum_id === e.pensum_id && l.date === e.date)) return 'bereits gesendet';
+    if (ui.batch.some((l) => l.pensum_id === e.pensum_id && l.date === e.date)) return 'in deiner Sammlung';
+    return null;
+  }
+
+  function act(kind, pid, confirmedDup) {
+    if (ui.busy) return;
+    ui.banner = null;
+    const { er, entry } = readEntry(pid);
+    ui.errors[pid] = er; delete ui.done[pid];
+    if (Object.keys(er).length) {
+      render();
+      const f = er.date ? 'date' : er.minutes ? (draftOf(pid).dur === 'x' ? 'custom' : 'dur') : 'notes';
+      focusSel(`[data-pid="${CSS.escape(pid)}"][data-f="${f}"]`);
+      say(Object.values(er)[0]);
+      return;
+    }
+    if (!confirmedDup) {
+      const where = duplicateWhere(entry);
+      if (where) { ui.warn[pid] = { action: kind, where }; render(); say('Achtung: an diesem Tag ist schon eine Lektion erfasst.'); return; }
+    }
+    if (kind === 'collect') {
+      ui.batch.push({ id: Math.random().toString(36).slice(2, 10), ...entry }); saveBatch();
+      resetDraft(pid);
+      ui.done[pid] = `Zur Sammlung hinzugefügt: ${dShort(entry.date)}, ${entry.minutes} Min. Noch nicht gesendet.`;
+      render(); say(ui.done[pid]);
+      return;
+    }
+    submitOne(entry, pid);
+  }
+
+  function resetDraft(pid) { const d = draftOf(pid); d.notes = ''; d.dur = '60'; d.custom = ''; }
+
+  function countsByKey() {
+    const m = {};
+    for (const l of S.lessons) { const k = l.pensum_id + '|' + l.date; m[k] = (m[k] || 0) + 1; }
+    return m;
+  }
+
+  // Which of `entries` arrived? Compares lesson counts per pensum+day before/after a reload (v2 only).
+  function arrived(entries, before, after) {
+    const used = {};
+    return entries.map((e) => {
+      const k = e.pensum_id + '|' + e.date;
+      const gained = (after[k] || 0) - (before[k] || 0) - (used[k] || 0);
+      if (gained > 0) { used[k] = (used[k] || 0) + 1; return true; }
+      return false;
+    });
+  }
+
+  async function refresh() {
+    try { const r = await fetchData(); if (!r.invalid) apply(r); } catch { /* keep the old data */ }
+  }
+
+  // Sends entries, reloads, and reports which of them arrived (never resend blindly).
+  async function doSubmit(entries, scope) {
+    ui.busy = scope; ui.banner = null; render();
+    const before = countsByKey();
+    let ok = false, created = 0, failure = null;
+    try {
+      const r = await rpc('portal_submit', { p_token: token, p_entries: entries });
+      if (!r || r.ok !== true) failure = 'Dieser Link ist nicht mehr aktiv. Bitte melde dich bei uns.';
+      else { created = r.created || 0; ok = created === entries.length; if (!ok) failure = `Nur ${created} von ${entries.length} Lektionen wurden gespeichert.`; }
+    } catch (e) { failure = e.message; }
+
+    let landed = entries.map(() => ok);
+    if (S.mode === 'v2') {
+      await refresh();
+      if (!ok) landed = arrived(entries, before, countsByKey()); // a lost answer may still have been saved
+    }
+    if (S.mode === 'v1') {
+      entries.forEach((e, i) => { if (landed[i]) { ui.sent.push(e); const p = pensumById(e.pensum_id); if (p && p.remaining_minutes != null) p.remaining_minutes = Math.max(0, p.remaining_minutes - e.minutes); } });
+    }
+    ui.busy = false;
+    const nOk = landed.filter(Boolean).length;
+    return { landed, nOk, failure };
+  }
+
+  async function submitOne(e, pid) {
+    const res = await doSubmit([e], pid);
+    if (res.landed[0]) {
+      resetDraft(pid); draftOf(pid).date = S.today;
+      const p = pensumById(pid);
+      const rate = Number(S.tutor && S.tutor.hourly_rate) || 0;
+      ui.done[pid] = `Lektion vom ${dShort(e.date)} (${e.minutes} Min.) erfasst${rate && p && ['running', 'nearly_done', 'v1'].includes(p.phase) ? `: ${chf(e.minutes / 60 * rate)}` : ''}. Danke!`;
+      ui.open[pid] = S.pensa.length === 1;
+      render(); say(ui.done[pid]);
+      const card = $('p-' + pid); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      ui.banner = { kind: 'err', text: `${res.failure || 'Senden fehlgeschlagen.'} Deine Eingabe ist noch da, bitte nochmals senden.${S.mode === 'v1' ? ' Prüfe vorher kurz, ob die Lektion nicht doch angekommen ist.' : ''}` };
+      render(); say(ui.banner.text); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  async function sendBatch() {
+    if (ui.busy || !ui.batch.length) return;
+    const items = ui.batch.slice();
+    const entries = items.map(({ pensum_id, date, minutes, notes }) => ({ pensum_id, date, minutes, notes }));
+    const res = await doSubmit(entries, 'batch');
+    const keep = items.filter((_, i) => !res.landed[i]);
+    ui.batch = keep; saveBatch();
+    for (const k of Object.keys(ui.done)) delete ui.done[k];
+    if (!keep.length && S.pensa.length > 1) ui.open = {};
+    if (!keep.length) ui.banner = { kind: 'ok', text: `✓ ${lessonsWord(res.nOk)} erfasst. Danke!` };
+    else ui.banner = { kind: 'err', text: `${res.nOk ? `${lessonsWord(res.nOk)} erfasst, ` : ''}${lessonsWord(keep.length)} noch nicht. ${res.failure || ''} Die offenen Einträge sind noch in der Sammlung, bitte nochmals senden.` };
+    render(); say(ui.banner.text); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  load();
   </script>
 </body>
 </html>
